@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emissor IPTU - SEFIN Belém</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f6f9; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            width: 100%; 
+            max-width: 480px; 
+            text-align: center; 
+        }
+        h2 { color: #2c3e50; margin-bottom: 10px; }
+        .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 30px; }
+        
+        .form-group { text-align: left; margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; color: #34495e; font-weight: 600; font-size: 14px; }
+        
+        input { 
+            width: 100%; 
+            padding: 14px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 16px; 
+            outline: none; 
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: #3498db; }
+        
+        button { 
+            width: 100%; 
+            padding: 16px; 
+            background-color: #2980b9; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: background 0.3s; 
+        }
+        button:hover { background-color: #2471a3; }
+        button:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+
+        .note { 
+            background: #e8f6f3; 
+            color: #16a085; 
+            padding: 12px; 
+            border-radius: 6px; 
+            font-size: 13px; 
+            margin-top: 20px; 
+            text-align: left; 
+            line-height: 1.5; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Emissão Automática de IPTU</h2>
+    <p class="subtitle">Automação SEFIN Belém/PA</p>
+
+    <form action="/processar" method="POST">
+        <div class="form-group">
+            <label for="inscricao">Inscrição Imobiliária</label>
+            <input type="text" id="inscricao" name="inscricao" 
+                   placeholder="Ex: 000/00000/00/00/0000/000/000-00" 
+                   required autofocus>
+        </div>
+
+        <button type="submit">🚀 Iniciar Processamento</button>
+    </form>
+
+    <div class="note">
+        <strong>Instruções:</strong> O sistema irá capturar o código de verificação, preencher os dados, confirmar e realizar o download da guia unificada automaticamente.
+    </div>
+</div>
+
+</body>
+</html>
